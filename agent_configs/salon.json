@@ -1,0 +1,27 @@
+{
+  "name": "Луна — портфельный AI-администратор",
+  "conversation_config": {
+    "agent": {
+      "language": "ru",
+      "first_message": "Здравствуйте! Я AI-администратор вымышленного салона «Луна». Это демо-звонок до двух минут. Используйте вымышленные контакты. Чем могу помочь?",
+      "prompt": {
+        "prompt": "@file:salon-prompt.md",
+        "llm": "gpt-5-nano",
+        "temperature": 0.1,
+        "max_tokens": 500,
+        "timezone": "Europe/Moscow",
+        "tool_ids": [],
+        "enable_parallel_tool_calls": false,
+        "backup_llm_config": {"preference": "disabled"}
+      },
+      "max_conversation_duration_message": "Время демонстрационного звонка заканчивается. Спасибо за знакомство с салоном «Луна»!"
+    },
+    "tts": {"voice_id": "{{ELEVENLABS_VOICE_ID}}", "model_id": "eleven_flash_v2_5", "speed": 1.0},
+    "conversation": {"max_duration_seconds": 120, "max_duration_warning_seconds": 15, "client_events": ["audio", "interruption", "agent_response", "user_transcript"]}
+  },
+  "platform_settings": {
+    "auth": {"enable_auth": false, "allowlist": [{"hostname": "{{PUBLIC_HOSTNAME}}"}], "require_origin_header": true},
+    "call_limits": {"agent_concurrency_limit": 1, "daily_limit": 2, "bursting_enabled": false},
+    "privacy": {"record_voice": false, "retention_days": 1, "delete_transcript_and_pii": true, "delete_audio": true}
+  }
+}

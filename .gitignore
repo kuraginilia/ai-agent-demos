@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.vercel/
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+node_modules/
+work/
+# Raw API journals and local caches must stay private even if moved.
+niche-raw/
+*-research.json
+*-structured.json
+.cache/
+*.pem
+*.key

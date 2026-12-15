@@ -1,0 +1,58 @@
+{
+  "tool_config": {
+    "type": "webhook",
+    "name": "request_callback",
+    "description": "Создать демонстрационную заявку на обратный звонок при вопросе вне компетенции.",
+    "response_timeout_secs": 15,
+    "execution_mode": "immediate",
+    "tool_error_handling_mode": "passthrough",
+    "api_schema": {
+      "url": "{{PUBLIC_BASE_URL}}/api/salon/tools/request_callback",
+      "method": "POST",
+      "content_type": "application/json",
+      "request_headers": {
+        "X-Agent-Secret": {
+          "secret_id": "{{ELEVENLABS_TOOL_SECRET_ID}}"
+        },
+        "X-Demo-Capability": {
+          "variable_name": "secret__demo_capability"
+        },
+        "X-Conversation-Id": {
+          "variable_name": "system__conversation_id"
+        }
+      },
+      "request_body_schema": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "description": "Уникальный ID подтверждённого намерения: латиница, цифры, дефис, подчёркивание. Повтор того же действия использует тот же ID."
+          },
+          "client_name": {
+            "type": "string",
+            "description": "Подтверждённое вымышленное имя клиента, до 80 символов"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Подтверждённый вымышленный телефон с кодом страны, от 7 до 15 цифр"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Причина заявки, от 3 до 500 символов"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "description": "true только после явного согласия клиента на это действие"
+          }
+        },
+        "required": [
+          "request_id",
+          "client_name",
+          "phone",
+          "reason",
+          "confirmed"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "tool_config": {
+    "type": "webhook",
+    "name": "find_booking",
+    "description": "Найти запись по телефону только в текущей браузерной демо-сессии.",
+    "response_timeout_secs": 15,
+    "execution_mode": "immediate",
+    "tool_error_handling_mode": "passthrough",
+    "api_schema": {
+      "url": "{{PUBLIC_BASE_URL}}/api/salon/tools/find_booking",
+      "method": "POST",
+      "content_type": "application/json",
+      "request_headers": {
+        "X-Agent-Secret": {
+          "secret_id": "{{ELEVENLABS_TOOL_SECRET_ID}}"
+        },
+        "X-Demo-Capability": {
+          "variable_name": "secret__demo_capability"
+        },
+        "X-Conversation-Id": {
+          "variable_name": "system__conversation_id"
+        }
+      },
+      "request_body_schema": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "Подтверждённый вымышленный телефон с кодом страны, от 7 до 15 цифр"
+          }
+        },
+        "required": [
+          "phone"
+        ]
+      }
+    }
+  }
+}

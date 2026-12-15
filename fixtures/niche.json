@@ -1,0 +1,16 @@
+{
+  "is_example": true,
+  "message": "Сохранённый пример для кафе в Англии. Он не является проверкой введённой вами идеи или требований России.",
+  "example_input": "Открыть кафе в Англии; страна: Великобритания",
+  "result": {
+    "country": "Великобритания (Англия)", "checked_at": "2026-12-15", "barriers": [{
+      "title": "Регистрация пищевого бизнеса", "required_by": "Местный орган власти; Food Standards Agency",
+      "action": "Зарегистрировать кафе как food business в местном органе власти до начала работы.",
+      "difficulty": 2, "source_url": "https://www.gov.uk/guidance/food-business-registration", "source_title": "Food business registration — GOV.UK",
+      "evidence_excerpt": "You must register with your local authority to run a food business.",
+      "applicability": "Пример относится к кафе, которое готовит и продаёт еду в Англии.",
+      "service_idea": "Гипотеза платной услуги: помочь владельцу определить местный орган и подготовить регистрационные сведения."
+    }], "conclusion": "В этом примере подтверждён один регистрационный барьер. Это не полный перечень требований к кафе.",
+    "limitations": "Сохранённый учебный пример, источник проверен 15.12.2026. Сложность и идея услуги — оценка демо."
+  }
+}

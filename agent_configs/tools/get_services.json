@@ -1,0 +1,31 @@
+{
+  "tool_config": {
+    "type": "webhook",
+    "name": "get_services",
+    "description": "Получить актуальный каталог, цены в копейках, длительности, мастеров, дату и timezone салона.",
+    "response_timeout_secs": 15,
+    "execution_mode": "immediate",
+    "tool_error_handling_mode": "passthrough",
+    "api_schema": {
+      "url": "{{PUBLIC_BASE_URL}}/api/salon/tools/get_services",
+      "method": "POST",
+      "content_type": "application/json",
+      "request_headers": {
+        "X-Agent-Secret": {
+          "secret_id": "{{ELEVENLABS_TOOL_SECRET_ID}}"
+        },
+        "X-Demo-Capability": {
+          "variable_name": "secret__demo_capability"
+        },
+        "X-Conversation-Id": {
+          "variable_name": "system__conversation_id"
+        }
+      },
+      "request_body_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  }
+}
